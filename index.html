@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte de prix réutilisable</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.pricing-card {
+  width: 320px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 20px;
+  color: #2ecc71;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.features li:last-child {
+  border-bottom: none;
+}
+
+.btn {
+  background: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+function Carte(titre, prix, caracteristiques) {
+  const card = document.createElement("div");
+  card.className = "pricing-card";
+
+  const title = document.createElement("h2");
+  title.className = "title";
+  title.textContent = titre;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = prix;
+
+  const ul = document.createElement("ul");
+  ul.className = "features";
+
+  caracteristiques.forEach(feature => {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    ul.appendChild(li);
+  });
+
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "Démarrer l'essai";
+  button.addEventListener("click", () => {
+    alert("Essai démarré pour : " + titre);
+  });
+
+  card.appendChild(title);
+  card.appendChild(price);
+  card.appendChild(ul);
+  card.appendChild(button);
+
+  return card;
+}
+
+// Exemple d'utilisation
+const app = document.getElementById("app");
+
+app.appendChild(
+  Carte("Forfait de base", "9,99 $/mois", [
+    "1 Go de stockage",
+    "Assistance de base",
+    "Toutes les fonctionnalités principales"
+  ])
+);
+
+</script>
+
+</body>
+</html>
